@@ -1,0 +1,53 @@
+/*
+ * Reconstructed from the running talkman boot DTB
+ * (mmcblk0p37 / by-name/boot, FDT at offset 0x87a431, 256924 bytes).
+ * Extracted 2026-08-15. Compatible strings and GPIO cells are literal.
+ * Phandle 0x33 is TLMM (interrupt-parent of this node).
+ *
+ * This is evidence, not a file you compile. The same numbers appear in
+ * mainline msm8994-msft-lumia-octagon.dtsi as enable-gpios / firmware-gpios.
+ */
+
+i2c@f9928000 {
+	compatible = "qcom,i2c-msm-v2";
+	reg = <0xf9928000 0x1000>;
+	status = "ok";
+	/* BLSP1 I2C6, 400 kHz. Also hosts smb1358-charger@1c. */
+
+	pn547@28 {
+		compatible = "nxp,pn547";
+		reg = <0x28>;
+		status = "ok";
+
+		nxp,gpio_irq = <&tlmm 29 0>;
+		nxp,gpio_ven = <&tlmm 30 0>;
+		nxp,gpio_mode = <&tlmm 94 0>;
+		nxp,i2c-pull-up = <1>;
+
+		/* Present, but no clocks / qcom,nq-clkreq on this node. */
+		qcom,clk-src = "BBCLK2";
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <29 0>;
+		interrupt-names = "nfc_irq";
+
+		pinctrl-names = "nfc_active", "nfc_suspend";
+		pinctrl-0 = <&pmx_rd_nfc_int_active
+			     &pmx_nfc_reset_active
+			     &pmx_nfc_mode_active>;
+		pinctrl-1 = <&pmx_rd_nfc_int_suspend
+			     &pmx_nfc_reset_suspend
+			     &pmx_nfc_mode_suspend>;
+	};
+
+	smb1358-charger@1c {
+		compatible = "qcom,smb1358-charger";
+		reg = <0x1c>;
+		status = "ok";
+	};
+};
+
+/* TLMM pinctrl@fd510000 — pin numbers only */
+pmx_rd_nfc_int  { pins = <29>; label = "pmx_nfc_int"; };
+pmx_nfc_reset   { pins = <30>; label = "pmx_nfc_disable"; };
+pmx_nfc_mode    { pins = <94>; label = "pmx_nfc_mode"; };

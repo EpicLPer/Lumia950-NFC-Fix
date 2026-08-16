@@ -1,0 +1,15 @@
+SPDX-License-Identifier: GPL-2.0-or-later
+
+This repository contains documentation, vendor NFC config overlays,
+and a kernel patch for the NXP PN547 on the Microsoft Lumia 950
+(RM-1104 / talkman).
+
+The kernel patch is GPL-2.0-or-later, matching:
+
+  https://github.com/EpicLPer/android_kernel_mmo_msm8994
+
+Documentation, scripts, and vendor config overlays are also
+GPL-2.0-or-later unless a file says otherwise.
+
+The full GPL-2.0 text is at:
+  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html

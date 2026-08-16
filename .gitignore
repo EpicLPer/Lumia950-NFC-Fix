@@ -1,0 +1,29 @@
+platform-tools/
+
+out/
+toolchain/
+kernel/
+__pycache__/
+*.pyc
+*.ko
+*.o
+*.mod.c
+*.mod
+Module.symvers
+modules.order
+.tmp_versions/
+
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Local boot dumps and packed flash images (not part of the repo)
+*.img
+
+# Local logs
+*.log
+logcat*.txt
+dmesg*.txt
